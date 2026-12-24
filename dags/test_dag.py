@@ -1,6 +1,17 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.dummy import DummyOperator
+from airflow.models import BaseOperator
+
+class TimeDiff(BaseOperator):
+    def __init__(self, diff_date, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.diff_date = diff_date
+
+    def execute(self, context):
+        ahora = datetime.now()
+        diferencia = ahora - self.diff_date
+        print(f"Diferencia con la fecha actual: {diferencia}")
 
 default_args = {
     'owner': 'airflow',
@@ -19,4 +30,22 @@ with DAG(
     start = DummyOperator(task_id='start')
     end = DummyOperator(task_id='end')  
 
-    start >> end
+    N = 6
+    tasks = []
+    impares = []
+    pares = []
+
+    for n in range(1, N + 1):
+        tarea = DummyOperator(task_id=f'task_{n}')
+        tasks.append(tarea)
+        if n % 2 == 0:
+            pares.append(tarea)
+        else:
+            impares.append(tarea)
+
+    start >> impares
+    for tarea_par in pares:
+        impares >> tarea_par
+    pares >> end
+
+    start >> tarea_diff >> end
