@@ -1,13 +1,12 @@
 #### CÓDIGO PARA EXTRACCIÓN DE DATOS DE API ####
 
-import os
 import requests
 import pandas as pd
 from google.cloud import bigquery
 
 # --- CONFIGURACIÓN DE ENTORNO ---
-DATA_PROJECT_ID = os.environ.get("DATA_PROJECT_ID")
-DATA_API_DATASET = os.environ.get("DATA_API_DATASET_ID", "SANDBOX_users")
+DATA_PROJECT_ID = "data-pipeline-alten"
+DATA_API_DATASET = "SANDBOX_users"
 
 # URL de la API 
 API_URL = "https://dummyjson.com/users?limit=100"
